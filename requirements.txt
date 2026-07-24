@@ -1,0 +1,9 @@
+streamlit
+psycopg2-binary
+pandas
+python-dotenv
+reportlab
+Pillow
+qrcode
+python-dotenv
+fpdf
