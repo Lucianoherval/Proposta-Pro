@@ -8,16 +8,43 @@ class OrcamentoPDF(FPDF):
         self.cor_principal = cor_principal
 
     def header(self):
+        # ============================================
+        # SEÇÃO 1: LOGO + TÍTULO EM LINHA
+        # ============================================
+        altura_header = 30  # Altura reservada para o header
+        
         if self.logo_path:
             try:
-                self.image(self.logo_path, 10, 8, 30)
+                # Logo fixa no canto esquerdo
+                self.image(self.logo_path, x=10, y=8, w=25, h=25)
             except Exception as e:
                 print(f"Erro ao carregar logo: {e}")
-                
-        self.set_font("Arial", "B", 16)
-        self.set_text_color(33, 37, 41)
-        self.cell(0, 10, "ORÇAMENTO DE SERVIÇOS", ln=True, align="C")
-        self.ln(10)
+        
+        # Título centralizado (mesmo com logo)
+        self.set_xy(10, 12)
+        self.set_font("Arial", "B", 18)
+        self.set_text_color(*self.cor_principal)  # Usa a cor personalizada
+        self.cell(0, 10, "ORÇAMENTO DE SERVIÇOS", align="C")
+        
+        # Data no canto direito
+        self.set_xy(10, 20)
+        self.set_font("Arial", "", 9)
+        self.set_text_color(100, 100, 100)
+        from datetime import datetime
+        self.cell(0, 5, f"Emitido em: {datetime.now().strftime('%d/%m/%Y')}", align="R")
+        
+        # ============================================
+        # SEÇÃO 2: LINHA DIVISÓRIA
+        # ============================================
+        self.set_y(altura_header + 5)
+        self.set_draw_color(*self.cor_principal)
+        self.set_line_width(0.5)
+        self.line(10, self.get_y(), 200, self.get_y())
+        
+        # Reseta cor e pula linha
+        self.set_draw_color(0, 0, 0)
+        self.set_text_color(0, 0, 0)
+        self.ln(8)
         
     def footer(self):
         self.set_y(-15)
